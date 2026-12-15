@@ -1,20 +1,8 @@
 {
   "schema": 1,
   "note": "這裡只記錄有意義的事件（票價變動、發出的通知）加上每小時一筆例行檢查。每一次執行的完整紀錄與 log 在 repo 的 Actions 頁。",
-  "updated": "2026-11-09 08:10",
+  "updated": "2026-12-15 08:47",
   "runs": [
-    {
-      "ts": "2026-11-08 21:35",
-      "by": "actions",
-      "result": "changed",
-      "changed": 0,
-      "deployed": true,
-      "tax": "逐航段實測（2026-10-02）",
-      "notified": [],
-      "notificationErrors": [],
-      "pendingNotifications": 1,
-      "note": ""
-    },
     {
       "ts": "2026-11-08 21:40",
       "by": "actions",
@@ -1530,6 +1518,21 @@
       "notificationErrors": [],
       "pendingNotifications": 1,
       "note": "例行檢查，票價無變動"
+    },
+    {
+      "ts": "2026-12-15 08:47",
+      "by": "actions",
+      "result": "changed",
+      "changed": 43,
+      "deployed": true,
+      "tax": "逐航段實測（2026-10-02）",
+      "notified": [
+        "newlow",
+        "daily"
+      ],
+      "notificationErrors": [],
+      "pendingNotifications": 1,
+      "note": "桃園 ⇄ 峴港 -1,500、台中 ⇄ 濟州 -1,200、桃園 ⇄ 石垣島 -1,100；新低：高雄 → 首爾金浦／首爾仁川 → 桃園、高雄 ⇄ 峴港、高雄 ⇄ 首爾金浦"
     }
   ]
 }
