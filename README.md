@@ -44,6 +44,11 @@ Actions runner 上的 Node 不送 `Origin` header，所以可以直接呼叫。
 
 ## 通知
 
+**2026-12-15 起只通知「特別追蹤」降價**（`tools/watch.mjs` 的 `WATCH_TRIPS`，目前是桃園⇄釜山 2027-05-19 → 05-23）。
+全航線的新低價、價格變動、每日摘要都不再發通知，但照常追蹤並更新頁面。
+開關在 `tools/watch.mjs` 上方：`NOTIFY_ROUTE_ALERTS`（全航線通知）、`WATCH_NOTIFY_ANY_CHANGE`（特別追蹤漲價／售完也通知）。
+「降價」是跟最後一次有票時的實付總額比；售完後重新開賣且比售完前便宜也算。
+
 2026-10-28 復原：`57be938` 新增 Resend 必填依賴，但 repo 沒有 `RESEND_API_KEY`、`EMAIL_FROM`、`EMAIL_TO`，導致抓價成功後整個工作顯示失敗。
 
 目前 `EMAIL_ENABLED` 預設為 false，workflow 也明確停用 Email。本次新通知只寫入既有 Issue #1；即使 Issue 關閉也不另開 Issue。Issue 或抓價真正失敗仍會回報失敗。

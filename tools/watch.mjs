@@ -56,6 +56,10 @@ const WATCH_TRIPS = [
 ];
 const WATCH_HIST_KEEP = 500; // 每段特別追蹤最多保留幾筆價格變動點
 
+// 通知範圍。目前只在「特別追蹤」降價時通知；其餘照常追蹤、更新頁面，但不發通知。
+const NOTIFY_ROUTE_ALERTS = false; // 全航線的新低價、價格變動、每日摘要
+const WATCH_NOTIFY_ANY_CHANGE = false; // false = 特別追蹤只在降價時通知；true = 漲價、售完、開始追蹤也通知
+
 const ISSUE_NUMBER = 1; // 永遠沿用既有 log/history，不另外建立 Issue。
 const OWNER = (process.env.GITHUB_REPOSITORY ?? "").split("/")[0];
 const MENTION = OWNER ? `@${OWNER} ` : ""; // GitHub notification email follows the account's notification settings.
@@ -299,7 +303,10 @@ function detectWatch(watch, state) {
     const changed =
       !first && (prev.pay !== w.pay || prev.outFare !== w.outFare || prev.backFare !== w.backFare);
     const newLow = changed && w.pay != null && prev.low != null && w.pay < prev.low;
-    return { ...w, first, changed, newLow, prev: prev ?? null };
+    // 降價 = 比「最後一次有票時的價格」便宜；售完後重新開賣且比售完前便宜也算。
+    const lastKnown = first ? null : prev.pay ?? (prev.history ?? []).findLast((h) => h.pay != null)?.pay ?? null;
+    const drop = changed && w.pay != null && lastKnown != null && w.pay < lastKnown;
+    return { ...w, first, changed, newLow, drop, lastKnown, prev: prev ?? null };
   });
 }
 
@@ -436,7 +443,7 @@ function watchBody(events, now) {
       head = `## ⭐ ${w.newLow ? "🔻 新低！" : ""}特別追蹤 ${arrow}${w.label} ${watchDates(w)} · ${now.stamp}`;
       line =
         `${MENTION}實付 **${watchPay(w)}**` +
-        (p.pay == null ? "（上次查無票價）" : `（上次 ${fmt(p.pay)}` + (diff ? `，${diff > 0 ? "+" : ""}${fmt(diff)}` : "") + "）") +
+        (p.pay == null ? (w.lastKnown != null ? `（售完後重新開賣，售完前 ${fmt(w.lastKnown)}）` : "（上次查無票價）") : `（上次 ${fmt(p.pay)}` + (diff ? `，${diff > 0 ? "+" : ""}${fmt(diff)}` : "") + "）") +
         (w.newLow ? `，跌破追蹤以來最低 ${fmt(p.low)}` : "") + "。";
     }
     out.push(
@@ -786,26 +793,28 @@ async function main() {
   // 這樣不會有「被壓下來的變動永遠沒人講」的漏洞。
   const kinds = [];
   const parts = [];
-  if (newLows.length) {
+  if (NOTIFY_ROUTE_ALERTS && newLows.length) {
     kinds.push("newlow");
     parts.push(newLowBody(newLows, now));
   }
-  if (dailyDue) {
+  if (NOTIFY_ROUTE_ALERTS && dailyDue) {
     kinds.push("daily");
     parts.push(summaryBody(routes, changes, newLows, now, state, stats, watchEv));
   }
   // 摘要本身就有「與上次相比的變動」那一段，所以有摘要時不再重複貼一次變動表。
-  if (changeDue && !dailyDue) {
+  if (NOTIFY_ROUTE_ALERTS && changeDue && !dailyDue) {
     kinds.push("change");
     parts.push(changeBody(changes, now));
-  } else if (changes.length && !changeDue) {
+  } else if (NOTIFY_ROUTE_ALERTS && changes.length && !changeDue) {
     console.log(`變動 ${changes.length} 條因節流未通知（CHANGE_THROTTLE_MIN=${CHANGE_THROTTLE_MIN}）`);
   }
   // 特別追蹤放最前面：通知信的標題就是它。
-  if (watchNews.length) {
+  const watchAlerts = watchEv.filter((w) => (WATCH_NOTIFY_ANY_CHANGE ? w.first || w.changed : w.drop));
+  if (watchAlerts.length) {
     kinds.unshift("watch");
-    parts.unshift(watchBody(watchNews, now));
+    parts.unshift(watchBody(watchAlerts, now));
   }
+  if (!NOTIFY_ROUTE_ALERTS) console.log(`通知：只通知特別追蹤${WATCH_NOTIFY_ANY_CHANGE ? "的任何變動" : "降價"}｜本次 ${watchAlerts.length ? "要發" : "無"}`);
   const planned = parts.length ? [[kinds.join("+"), parts.join("\n\n---\n\n")]] : [];
 
   let notified = [];

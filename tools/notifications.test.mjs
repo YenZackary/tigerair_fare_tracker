@@ -71,17 +71,19 @@ test('delivery limit preserves backlog without silently dropping messages', asyn
 
 // Run the real watch pipeline against an in-memory filesystem and fixed clock.
 // No production API, email, Issue or tracked data is touched.
-function watcher(args = [], emailEnabled = true) {
+// routeAlerts: the delivery tests below exercise route new-low/daily messages, which are off in production.
+function watcher(args = [], emailEnabled = true, { routeAlerts = true } = {}) {
   const root = new URL('../', import.meta.url);
   const files = new Map(['tools/state.json', 'status.json', 'all-routes.html',
     'tools/all-routes.template.html', 'tools/index.template.html', 'status_template.html']
     .map(path => [new URL(path, root).href, readFileSync(new URL(path, root), 'utf8')]));
   files.set(new URL('tools/state.json', root).href, '{}');
   files.set(new URL('status.json', root).href, '{"runs":[]}');
-  let fare = 2000, failEmail = false, emailCalls = 0, issueCalls = 0, writes = 0;
+  let fare = 2000, watchOut = 3000, failEmail = false, emailCalls = 0, issueCalls = 0, writes = 0;
   const source = readFileSync(new URL('./watch.mjs', import.meta.url), 'utf8')
     .replace(/^import .*;\r?\n/gm, '')
-    .replaceAll('import.meta.url', JSON.stringify(new URL('./watch.mjs', import.meta.url).href));
+    .replaceAll('import.meta.url', JSON.stringify(new URL('./watch.mjs', import.meta.url).href))
+    .replace('const NOTIFY_ROUTE_ALERTS = false', `const NOTIFY_ROUTE_ALERTS = ${routeAlerts}`);
   class FixedDate extends Date {
     constructor(...args) { super(...(args.length ? args : ['2026-10-28T01:00:00Z'])); }
     static now() { return new Date('2026-10-28T01:00:00Z').getTime(); }
@@ -94,6 +96,8 @@ function watcher(args = [], emailEnabled = true) {
       if (url.href === new URL('fixture.json', root).href) return JSON.stringify({ TPE: [
         { origin: 'TPE', destination: 'ICN', pricingDate: '2027-10-08', pricingCurrency: 'TWD', pricingAmount: fare },
         { origin: 'ICN', destination: 'TPE', pricingDate: '2027-10-10', pricingCurrency: 'TWD', pricingAmount: fare },
+        { origin: 'TPE', destination: 'PUS', pricingDate: '2027-05-19', pricingCurrency: 'TWD', pricingAmount: watchOut },
+        { origin: 'PUS', destination: 'TPE', pricingDate: '2027-05-23', pricingCurrency: 'TWD', pricingAmount: 3000 },
       ] });
       return files.get(url.href);
     },
@@ -103,7 +107,7 @@ function watcher(args = [], emailEnabled = true) {
       email: async () => { emailCalls++; if (failEmail) throw new Error('mail unavailable'); },
     }),
   });
-  return { api, proc, files, setFare: value => { fare = value; }, failEmail: value => { failEmail = value; },
+  return { api, proc, files, setFare: value => { fare = value; }, setWatchOut: value => { watchOut = value; }, failEmail: value => { failEmail = value; },
     state: () => JSON.parse(files.get(new URL('tools/state.json', root).href)),
     counts: () => ({ emailCalls, issueCalls, writes }) };
 }
@@ -162,4 +166,21 @@ test('paused email preserves historical backlog and sends only new Issue notific
   assert.equal(w.counts().issueCalls, 1);
   assert.equal(w.state().pendingNotifications.length, 0);
   assert.notEqual(w.proc.exitCode, 1);
+});
+
+test('production config: only a special-watch price drop notifies', async () => {
+  const w = watcher([], false, { routeAlerts: false });
+  await w.api.main(); // Baseline: no daily summary, no "started watching" message.
+  assert.equal(w.counts().issueCalls, 0);
+  w.setFare(1000); // Route new low only.
+  await w.api.main();
+  assert.equal(w.counts().issueCalls, 0);
+  w.setWatchOut(3500); // Special watch price rises.
+  await w.api.main();
+  assert.equal(w.counts().issueCalls, 0);
+  w.setWatchOut(2500); // Special watch price drops.
+  await w.api.main();
+  assert.equal(w.counts().issueCalls, 1);
+  const hist = w.state().watch['TPE-PUS-2027-05-19'].history.map(h => h.out);
+  assert.deepEqual(hist, [3000, 3500, 2500]);
 });
