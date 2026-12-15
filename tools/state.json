@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "lastRunAt": "2026-12-15 11:20",
-  "lastChangeNotifyAt": 1797304325095,
+  "lastRunAt": "2026-12-15 11:21",
+  "lastChangeNotifyAt": 1797304865518,
   "lastDailyDate": "2026-12-15",
   "best": {
     "TPE-ICN": 4798,
@@ -16,7 +16,7 @@
     "TPE-OKJ": 7037,
     "KHH-OKA": 6478,
     "TPE-NGO": 8265,
-    "TPE-KIX": 7450,
+    "TPE-KIX": 7750,
     "TPE-HND": 8161,
     "KHH-SDJ": 10821,
     "RMQ-NGO": 9065,
@@ -32,7 +32,7 @@
     "TPE-YGJ": 7837,
     "TPE-CTS": 10054,
     "RMQ-OKA": 5978,
-    "TPE-FUK": 7634,
+    "TPE-FUK": 7234,
     "KHH-FUK": 8034,
     "TNN-KMJ": 7110,
     "TPE-OIT": 6737,
@@ -85,7 +85,7 @@
     "TPE-YGJ": 6737,
     "TPE-CTS": 7454,
     "RMQ-OKA": 5978,
-    "TPE-FUK": 7634,
+    "TPE-FUK": 7234,
     "KHH-FUK": 8034,
     "TNN-KMJ": 7010,
     "TPE-OIT": 5637,
@@ -251,8 +251,8 @@
       "at": 1793931305872
     },
     "TPE-FUK": {
-      "fare": 7634,
-      "at": 1793931305872
+      "fare": 7234,
+      "at": 1797304865518
     },
     "TPE-ICN": {
       "fare": 4398,
