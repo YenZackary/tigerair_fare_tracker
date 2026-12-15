@@ -646,9 +646,10 @@ async function main() {
   }
 
   /* ---- status：只記有意義的事件 + 每小時一筆「還活著」 ----
-     每一次執行的完整紀錄在 repo 的 Actions 頁，不需要在這裡每 15 分鐘寫一筆、
-     徒增 commit 與雜訊。 */
-  const heartbeatDue = now.minute < 15;
+     每一次執行的完整紀錄在 .local/logs，不需要在這裡每次執行都寫一筆、
+     徒增 commit 與雜訊。以「本小時還沒有任何紀錄」判斷，與排程間隔無關。 */
+  const lastStatusTs = statusData.runs?.at(-1)?.ts ?? "";
+  const heartbeatDue = lastStatusTs.slice(0, 13) !== now.stamp.slice(0, 13);
   if (priceChanged || notified.length || notificationErrors.length || firstRun || heartbeatDue) {
     const noteBits = [];
     if (notificationErrors.length) noteBits.push(`通知失敗，佇列保留 ${state.pendingNotifications.length} 筆；詳見 Actions log`);

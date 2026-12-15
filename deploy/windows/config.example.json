@@ -4,5 +4,7 @@
   "Repository": "YenZackary/tigerair_fare_tracker",
   "Branch": "main",
   "TaskName": "TigerairFareTracker-15m",
-  "LogRetentionDays": 30
+  "IntervalMinutes": 15,
+  "LogRetentionDays": 30,
+  "BackupRetentionHours": 720
 }

@@ -1,4 +1,4 @@
-# Windows 本機每 15 分鐘部署
+# Windows 本機排程部署（預設每 15 分鐘，此電腦設為每 1 分鐘）
 
 ## 目前的隱私與 Email 通知方式
 
@@ -21,11 +21,19 @@ GitHub repo 已改為 Private、Actions 已整體停用，公開 Pages 已下架
 ## 此電腦的路徑
 
 ```powershell
-$repo = 'C:\Users\zackary\Documents\Codex\2026-10-29\referenced-chatgpt-conversation-this-is-an\outputs\tigerair_fare_tracker'
+$repo = 'D:\zackary\Desktop\vscode_python\self\tiger-fare-tracker'
 Set-Location -LiteralPath $repo
 ```
 
-此資料夾是實際部署位置；排程使用絕對路徑。不要任意搬動或刪除。若搬動，先停用原工作，再於新位置重新安裝。Node／Git 的絕對路徑在 `.local/config.json`，執行不依賴 PATH、Python、虛擬環境或終端機設定檔。
+此資料夾是實際部署位置（2026-12-15 從 `C:\Users\zackary\Documents\Codex\2026-10-29\...\outputs\tigerair_fare_tracker` 搬來）；排程使用絕對路徑。不要任意搬動或刪除。若搬動，先移除原工作（`Install-Task.ps1` 會拒絕覆蓋指向別的路徑的同名工作），複製 `.local/config.json` 與 `.local/github-token.dpapi`，再於新位置重新安裝。Node／Git 的絕對路徑在 `.local/config.json`，執行不依賴 PATH、Python、虛擬環境或終端機設定檔。
+
+`.local/config.json` 的排程相關設定：
+
+| 欄位 | 預設 | 此電腦 | 說明 |
+|---|---|---|---|
+| `IntervalMinutes` | 15 | 1 | 觸發間隔，改完要重跑 `Install-Task.ps1 -Enable` |
+| `LogRetentionDays` | 30 | 7 | `.local/logs` 保留天數 |
+| `BackupRetentionHours` | LogRetentionDays × 24 | 24 | `.local/backup` 保留時數；每次執行一份約 0.4 MB，間隔短時要壓低 |
 
 ## 重新部署／另一台電腦
 
@@ -46,7 +54,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\deploy\windows\Complet
 
 ## Windows 登入／啟動條件
 
-預設是目前使用者、一般權限、Interactive 模式：**需要同一使用者維持登入**，鎖定畫面可以，登出不行。每日本機時間 00:00 起每 15 分鐘觸發（00／15／30／45 分），登入時也補跑一次。工作執行視窗隱藏。
+預設是目前使用者、一般權限、Interactive 模式：**需要同一使用者維持登入**，鎖定畫面可以，登出不行。每日本機時間 00:00 起每 `IntervalMinutes` 分鐘觸發（預設 15，即 00／15／30／45 分），登入時也補跑一次。工作執行視窗隱藏。
 
 如果需要登出後也執行，請在同一 Windows 帳號的 PowerShell 執行：
 
@@ -64,9 +72,9 @@ Password 模式會加上開機觸發，可在未登入時使用網路。Windows 
 - 排程器 `IgnoreNew`；wrapper 再使用 `.local/run.lock` 的 Windows 獨佔檔案鎖，涵蓋手動 wrapper 與不同登入工作階段。程序結束即釋放，鎖檔留下不代表仍鎖住。
 - wrapper 總期限 12 分鐘，Node 最多 8 分鐘，各 Git 子程序最多 60 秒且受總期限限制。逾時使用 Windows `taskkill /T /F` 終止該次子程序樹；排程器另有 14 分鐘上限。
 - API 已有每站 30 秒 timeout，HTTP 錯誤、回傳格式錯誤、任一站沒有有效票價都失敗。整個抓價成功前不寫入票價輸出。
-- 程式若通知失敗，原有持久佇列保留；wrapper 仍提交狀態後以失敗退出。下次 15 分鐘工作重試未完成管道。不額外設定立即重跑，避免通知／請求暴增。
+- 程式若通知失敗，原有持久佇列保留；wrapper 仍提交狀態後以失敗退出。下次排程工作重試未完成管道。不額外設定立即重跑，避免通知／請求暴增。
 - 啟動時先提交並推送上次留下的輸出／本機 commit，再以 `pull --ff-only` 取得最新資料。push 同一 commit 最多重試三次；不 force-push、不自動合併競爭的 state。若遠端分歧，保留本機結果並失敗，需要人工檢視。
-- 每次正式執行前備份五個輸出至 `.local/backup/<時間>`，保存 30 天。state/status JSON 損壞會停止，不讓既有程式的預設值處理默默重設歷史。若硬斷電或強制終止造成檔案損壞，先停用工作、備份現況，再從最近完整備份人工復原。不要任意把已成功留言的通知標記倒回，否則可能重送。
+- 每次正式執行前備份五個輸出至 `.local/backup/<時間>`，保存 `BackupRetentionHours` 小時（預設 30 天）。state/status JSON 損壞會停止，不讓既有程式的預設值處理默默重設歷史。若硬斷電或強制終止造成檔案損壞，先停用工作、備份現況，再從最近完整備份人工復原。不要任意把已成功留言的通知標記倒回，否則可能重送。
 - 原有通知並非跨 GitHub 與本機的交易：若 GitHub 已接受留言但本機尚未寫下 acknowledgement 就中斷，下次可能重送。這個方案保留既有行為，不宣稱 exactly-once。
 - 退出碼 0=成功或因鎖被占用而跳過；1=既有 Node 工作失敗；2=部署／Git／設定／逾時等 wrapper 錯誤。排程器額外逾時或取消會顯示 Windows 自己的結果碼。
 

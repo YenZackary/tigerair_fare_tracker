@@ -143,7 +143,11 @@ try {
             Copy-Item -LiteralPath (Join-Path $root $path) -Destination $target
         }
         $backupRoot = [IO.Path]::GetFullPath((Join-Path $local 'backup')) + [IO.Path]::DirectorySeparatorChar
-        Get-ChildItem -LiteralPath (Join-Path $local 'backup') -Directory | Where-Object LastWriteTime -LT (Get-Date).AddDays(-[int]$config.LogRetentionDays) | ForEach-Object {
+        # One backup per run; at short intervals keep them for hours, not days (BackupRetentionHours in .local/config.json).
+        $backupHours = 24 * [int]$config.LogRetentionDays
+        if ($config.PSObject.Properties.Name -contains 'BackupRetentionHours') { $backupHours = [int]$config.BackupRetentionHours }
+        if ($backupHours -lt 1) { throw 'BackupRetentionHours must be at least 1.' }
+        Get-ChildItem -LiteralPath (Join-Path $local 'backup') -Directory | Where-Object LastWriteTime -LT (Get-Date).AddHours(-$backupHours) | ForEach-Object {
             $oldBackup = [IO.Path]::GetFullPath($_.FullName)
             if (-not $oldBackup.StartsWith($backupRoot, [StringComparison]::OrdinalIgnoreCase) -or ($_.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'Unsafe backup cleanup path.' }
             Remove-Item -LiteralPath $oldBackup -Recurse -Force

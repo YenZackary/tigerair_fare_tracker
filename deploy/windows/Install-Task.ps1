@@ -22,9 +22,12 @@ if ($Enable) {
 $ps = Join-Path $env:SystemRoot 'System32/WindowsPowerShell/v1.0/powershell.exe'
 $runner = Join-Path $PSScriptRoot 'Run-Tracker.ps1'
 $action = New-ScheduledTaskAction -Execute $ps -Argument ('-NoLogo -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "' + $runner + '"') -WorkingDirectory $root
-# Repeat in each daily window, anchored to the computer's local 00:00, 00:15, 00:30, 00:45.
+# Repeat in each daily window, anchored to the computer's local 00:00 (default every 15 minutes; IntervalMinutes in .local/config.json overrides).
+$interval = 15
+if ($config.PSObject.Properties.Name -contains 'IntervalMinutes') { $interval = [int]$config.IntervalMinutes }
+if ($interval -lt 1) { throw 'IntervalMinutes must be at least 1.' }
 $daily = New-ScheduledTaskTrigger -Daily -At ([datetime]::Today)
-$repeat = New-ScheduledTaskTrigger -Once -At ([datetime]::Today) -RepetitionInterval (New-TimeSpan -Minutes 15) -RepetitionDuration (New-TimeSpan -Days 1)
+$repeat = New-ScheduledTaskTrigger -Once -At ([datetime]::Today) -RepetitionInterval (New-TimeSpan -Minutes $interval) -RepetitionDuration (New-TimeSpan -Days 1)
 $daily.Repetition = $repeat.Repetition
 $daily.Repetition.StopAtDurationEnd = $false
 $logon = New-ScheduledTaskTrigger -AtLogOn -User $currentUser
