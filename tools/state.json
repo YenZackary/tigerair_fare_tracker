@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "lastRunAt": "2026-12-15 09:08",
+  "lastRunAt": "2026-12-15 09:11",
   "lastChangeNotifyAt": 1797296886799,
   "lastDailyDate": "2026-12-15",
   "best": {
@@ -296,5 +296,33 @@
       "emailSent": false,
       "issueSent": true
     }
-  ]
+  ],
+  "watch": {
+    "TPE-PUS-2027-05-19": {
+      "since": "2026-12-15 09:11",
+      "history": [
+        {
+          "ts": "2026-12-15 09:11",
+          "pay": 7783,
+          "out": 2599,
+          "back": 3299
+        }
+      ],
+      "label": "桃園 ⇄ 釜山",
+      "out": "TPE-PUS",
+      "back": "PUS-TPE",
+      "dep": "2027-05-19",
+      "ret": "2027-05-23",
+      "pay": 7783,
+      "fare": 5898,
+      "tax": 1885,
+      "outFare": 2599,
+      "backFare": 3299,
+      "low": 7783,
+      "lowAt": "2026-12-15 09:11",
+      "high": 7783,
+      "highAt": "2026-12-15 09:11",
+      "lastChangeAt": "2026-12-15 09:11"
+    }
+  }
 }
