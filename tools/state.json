@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "lastRunAt": "2026-12-15 08:57",
-  "lastChangeNotifyAt": 1794182801567,
+  "lastRunAt": "2026-12-15 08:58",
+  "lastChangeNotifyAt": 1797296285283,
   "lastDailyDate": "2026-12-15",
   "best": {
     "TPE-ICN": 4798,
@@ -10,11 +10,11 @@
     "KHH-GMP": 5798,
     "TPE-CJU": 5183,
     "KHH-CJU": 6283,
-    "TPE-ISG": 5537,
+    "TPE-ISG": 5737,
     "TPE-KMI": 7482,
     "TPE-NRT": 8457,
     "TPE-OKJ": 7037,
-    "KHH-OKA": 6478,
+    "KHH-OKA": 5978,
     "TPE-NGO": 8265,
     "TPE-KIX": 7750,
     "TPE-HND": 8361,
@@ -33,18 +33,18 @@
     "TPE-CTS": 10154,
     "RMQ-OKA": 5978,
     "TPE-FUK": 7634,
-    "KHH-FUK": 8834,
+    "KHH-FUK": 8034,
     "TNN-KMJ": 7110,
-    "TPE-OIT": 6737,
+    "TPE-OIT": 6437,
     "TNN-OKA": 7878,
-    "KHH-ISG": 6037,
+    "KHH-ISG": 5837,
     "TPE-DAD": 7338,
     "KHH-DAD": 5738,
     "KHH-NGO": 11365,
     "TPE-HKD": 10873,
     "KHH-OKJ": 9137,
     "KHH-KMQ": 9382,
-    "KHH-CTS": 14554,
+    "KHH-CTS": 13854,
     "TPE-AXT": 9037,
     "TPE-FKS": 10037,
     "TPE-HNA": 14337,
@@ -67,7 +67,7 @@
     "TPE-KMI": 5682,
     "TPE-NRT": 6457,
     "TPE-OKJ": 5637,
-    "KHH-OKA": 6478,
+    "KHH-OKA": 5978,
     "TPE-NGO": 6465,
     "TPE-KIX": 6450,
     "TPE-HND": 6661,
@@ -86,11 +86,11 @@
     "TPE-CTS": 7454,
     "RMQ-OKA": 5978,
     "TPE-FUK": 7634,
-    "KHH-FUK": 8834,
+    "KHH-FUK": 8034,
     "TNN-KMJ": 7010,
     "TPE-OIT": 5637,
     "TNN-OKA": 7378,
-    "KHH-ISG": 6037,
+    "KHH-ISG": 5837,
     "TPE-DAD": 7238,
     "KHH-DAD": 5738,
     "KHH-NGO": 10265,
@@ -111,8 +111,8 @@
   },
   "notifiedLow": {
     "KHH-OKA": {
-      "fare": 6478,
-      "at": 1797295677140
+      "fare": 5978,
+      "at": 1797296285283
     },
     "TPE-KIX": {
       "fare": 6450,
@@ -167,8 +167,8 @@
       "at": 1793931305872
     },
     "KHH-ISG": {
-      "fare": 6037,
-      "at": 1797295677140
+      "fare": 5837,
+      "at": 1797296285283
     },
     "TPE-OIT": {
       "fare": 5637,
@@ -283,8 +283,8 @@
       "at": 1797295677140
     },
     "KHH-FUK": {
-      "fare": 8834,
-      "at": 1797295677140
+      "fare": 8034,
+      "at": 1797296285283
     }
   },
   "pricingModel": "date-fees-2026-10-02-v1",
