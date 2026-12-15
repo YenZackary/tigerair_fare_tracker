@@ -54,7 +54,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\deploy\windows\Complet
 
 ## Windows 登入／啟動條件
 
-預設是目前使用者、一般權限、Interactive 模式：**需要同一使用者維持登入**，鎖定畫面可以，登出不行。每日本機時間 00:00 起每 `IntervalMinutes` 分鐘觸發（預設 15，即 00／15／30／45 分），登入時也補跑一次。工作執行視窗隱藏。
+預設是目前使用者、一般權限、Interactive 模式：**需要同一使用者維持登入**，鎖定畫面可以，登出不行。每日本機時間 00:00 起每 `IntervalMinutes` 分鐘觸發（預設 15，即 00／15／30／45 分），登入時也補跑一次。工作經由 `conhost.exe --headless` 啟動 PowerShell，不會跳出視窗（Windows 11 預設終端機 Windows Terminal 會忽略 `-WindowStyle Hidden`，直接啟動 powershell.exe 每次都會閃一下視窗）。
 
 如果需要登出後也執行，請在同一 Windows 帳號的 PowerShell 執行：
 

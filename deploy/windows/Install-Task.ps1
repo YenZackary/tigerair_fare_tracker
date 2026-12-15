@@ -21,7 +21,11 @@ if ($Enable) {
 }
 $ps = Join-Path $env:SystemRoot 'System32/WindowsPowerShell/v1.0/powershell.exe'
 $runner = Join-Path $PSScriptRoot 'Run-Tracker.ps1'
-$action = New-ScheduledTaskAction -Execute $ps -Argument ('-NoLogo -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "' + $runner + '"') -WorkingDirectory $root
+# Launch through headless conhost: on Windows 11 the default terminal (Windows Terminal) ignores
+# -WindowStyle Hidden, so a bare powershell.exe flashes a window on every tick.
+$conhost = Join-Path $env:SystemRoot 'System32/conhost.exe'
+$psArgs = '-NoLogo -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "' + $runner + '"'
+$action = New-ScheduledTaskAction -Execute $conhost -Argument ('--headless "' + $ps + '" ' + $psArgs) -WorkingDirectory $root
 # Repeat in each daily window, anchored to the computer's local 00:00 (default every 15 minutes; IntervalMinutes in .local/config.json overrides).
 $interval = 15
 if ($config.PSObject.Properties.Name -contains 'IntervalMinutes') { $interval = [int]$config.IntervalMinutes }
@@ -44,7 +48,7 @@ $task = New-ScheduledTask -Action $action -Trigger $triggers -Settings $settings
 $task.Settings.Enabled = [bool]$Enable
 $existing = Get-ScheduledTask -TaskName $config.TaskName -ErrorAction SilentlyContinue
 if ($existing) {
-    if ($existing.Description -ne $task.Description -or $existing.Actions.Execute -ne $ps -or $existing.Actions.Arguments -notlike ('*' + $runner + '*')) { throw 'An unrelated task has this name; choose another TaskName.' }
+    if ($existing.Description -ne $task.Description -or $existing.Actions.Execute -notin @($ps, $conhost) -or $existing.Actions.Arguments -notlike ('*' + $runner + '*')) { throw 'An unrelated task has this name; choose another TaskName.' }
     if ($existing.State -eq 'Running') { throw 'Task is running; wait until it completes before reinstalling.' }
 }
 if ($Credential) {
