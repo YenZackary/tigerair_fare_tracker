@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "lastRunAt": "2026-12-17 11:42",
+  "lastRunAt": "2026-12-17 11:43",
   "lastChangeNotifyAt": 1797305525370,
   "lastDailyDate": "2026-12-15",
   "best": {
@@ -34,7 +34,7 @@
     "RMQ-OKA": 6878,
     "TPE-FUK": 7334,
     "KHH-FUK": 8734,
-    "TNN-KMJ": 8010,
+    "TNN-KMJ": 6110,
     "TPE-OIT": 5637,
     "TNN-OKA": 6878,
     "KHH-ISG": 4237,
@@ -87,7 +87,7 @@
     "RMQ-OKA": 5978,
     "TPE-FUK": 6134,
     "KHH-FUK": 8034,
-    "TNN-KMJ": 7010,
+    "TNN-KMJ": 6110,
     "TPE-OIT": 5637,
     "TNN-OKA": 5278,
     "KHH-ISG": 4037,
