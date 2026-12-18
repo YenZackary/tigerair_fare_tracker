@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "lastRunAt": "2026-12-18 14:03",
+  "lastRunAt": "2026-12-18 14:04",
   "lastChangeNotifyAt": 1797305525370,
   "lastDailyDate": "2026-12-15",
   "best": {
     "TPE-ICN": 4798,
-    "TPE-PUS": 4883,
+    "TPE-PUS": 4683,
     "TPE-OKA": 5178,
     "KHH-GMP": 5998,
     "TPE-CJU": 4283,
     "KHH-CJU": 5983,
-    "TPE-ISG": 5337,
-    "TPE-KMI": 7182,
+    "TPE-ISG": 5437,
+    "TPE-KMI": 7482,
     "TPE-NRT": 8457,
     "TPE-OKJ": 7137,
     "KHH-OKA": 6878,
@@ -21,7 +21,7 @@
     "KHH-SDJ": 10121,
     "RMQ-NGO": 8165,
     "KHH-KMJ": 8810,
-    "TPE-HSG": 7137,
+    "TPE-HSG": 6837,
     "TPE-KCZ": 8337,
     "KHH-KIX": 8250,
     "KHH-NRT": 9457,
@@ -32,10 +32,10 @@
     "TPE-YGJ": 7837,
     "TPE-CTS": 10054,
     "RMQ-OKA": 6878,
-    "TPE-FUK": 8134,
+    "TPE-FUK": 7734,
     "KHH-FUK": 9634,
     "TNN-KMJ": 7810,
-    "TPE-OIT": 6837,
+    "TPE-OIT": 7137,
     "TNN-OKA": 6878,
     "KHH-ISG": 5237,
     "TPE-DAD": 5338,
@@ -49,7 +49,7 @@
     "TPE-FKS": 10037,
     "TPE-HNA": 13037,
     "TPE-ICN__PUS-TPE": 5283,
-    "KHH-GMP__PUS-TPE": 4683,
+    "KHH-GMP__PUS-TPE": 5083,
     "KHH-GMP__ICN-TPE": 4598,
     "TPE-PUS__ICN-TPE": 5498,
     "TPE-ICN__GMP-KHH": 5998,
@@ -438,6 +438,12 @@
           "pay": 7783,
           "out": 2599,
           "back": 3299
+        },
+        {
+          "ts": "2026-12-18 14:04",
+          "pay": 8083,
+          "out": 2899,
+          "back": 3299
         }
       ],
       "label": "桃園 ⇄ 釜山",
@@ -445,16 +451,16 @@
       "back": "PUS-TPE",
       "dep": "2027-05-19",
       "ret": "2027-05-23",
-      "pay": 7783,
-      "fare": 5898,
+      "pay": 8083,
+      "fare": 6198,
       "tax": 1885,
-      "outFare": 2599,
+      "outFare": 2899,
       "backFare": 3299,
       "low": 7783,
       "lowAt": "2026-12-15 09:11",
       "high": 8183,
       "highAt": "2026-12-15 21:42",
-      "lastChangeAt": "2026-12-18 13:54"
+      "lastChangeAt": "2026-12-18 14:04"
     }
   }
 }
