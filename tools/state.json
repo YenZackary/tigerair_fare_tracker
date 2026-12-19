@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "lastRunAt": "2026-12-20 07:08",
+  "lastRunAt": "2026-12-20 07:09",
   "lastChangeNotifyAt": 1797305525370,
   "lastDailyDate": "2026-12-15",
   "best": {
@@ -11,7 +11,7 @@
     "TPE-CJU": 4283,
     "KHH-CJU": 6383,
     "TPE-ISG": 5737,
-    "TPE-KMI": 7782,
+    "TPE-KMI": 8082,
     "TPE-NRT": 8457,
     "TPE-OKJ": 7137,
     "KHH-OKA": 6878,
@@ -21,7 +21,7 @@
     "KHH-SDJ": 10821,
     "RMQ-NGO": 9065,
     "KHH-KMJ": 9010,
-    "TPE-HSG": 7437,
+    "TPE-HSG": 7737,
     "TPE-KCZ": 8337,
     "KHH-KIX": 8250,
     "KHH-NRT": 9457,
@@ -534,6 +534,12 @@
           "pay": 7783,
           "out": 2599,
           "back": 3299
+        },
+        {
+          "ts": "2026-12-20 07:09",
+          "pay": 8083,
+          "out": 2899,
+          "back": 3299
         }
       ],
       "label": "桃園 ⇄ 釜山",
@@ -541,16 +547,16 @@
       "back": "PUS-TPE",
       "dep": "2027-05-19",
       "ret": "2027-05-23",
-      "pay": 7783,
-      "fare": 5898,
+      "pay": 8083,
+      "fare": 6198,
       "tax": 1885,
-      "outFare": 2599,
+      "outFare": 2899,
       "backFare": 3299,
       "low": 7783,
       "lowAt": "2026-12-15 09:11",
       "high": 8183,
       "highAt": "2026-12-15 21:42",
-      "lastChangeAt": "2026-12-20 06:19"
+      "lastChangeAt": "2026-12-20 07:09"
     }
   }
 }
