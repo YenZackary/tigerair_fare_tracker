@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "lastRunAt": "2026-12-20 23:59",
+  "lastRunAt": "2026-12-21 00:00",
   "lastChangeNotifyAt": 1797305525370,
   "lastDailyDate": "2026-12-15",
   "best": {
@@ -39,8 +39,8 @@
     "TNN-OKA": 6378,
     "KHH-ISG": 6237,
     "TPE-DAD": 7338,
-    "KHH-DAD": 6838,
-    "KHH-NGO": 10265,
+    "KHH-DAD": 5738,
+    "KHH-NGO": 9765,
     "TPE-HKD": 10873,
     "KHH-OKJ": 9137,
     "KHH-KMQ": 9382,
