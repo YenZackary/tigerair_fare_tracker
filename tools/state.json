@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "lastRunAt": "2026-12-20 13:05",
+  "lastRunAt": "2026-12-20 13:06",
   "lastChangeNotifyAt": 1797305525370,
   "lastDailyDate": "2026-12-15",
   "best": {
     "TPE-ICN": 4798,
     "TPE-PUS": 5783,
     "TPE-OKA": 5578,
-    "KHH-GMP": 5798,
+    "KHH-GMP": 5998,
     "TPE-CJU": 4283,
     "KHH-CJU": 6383,
     "TPE-ISG": 5737,
