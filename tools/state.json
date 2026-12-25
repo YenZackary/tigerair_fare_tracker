@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "lastRunAt": "2026-12-25 21:03",
+  "lastRunAt": "2026-12-25 21:04",
   "lastChangeNotifyAt": 1797305525370,
   "lastDailyDate": "2026-12-15",
   "best": {
     "TPE-ICN": 4798,
-    "TPE-PUS": 5583,
+    "TPE-PUS": 5683,
     "TPE-OKA": 5478,
     "KHH-GMP": 5798,
     "TPE-CJU": 4683,
@@ -21,7 +21,7 @@
     "KHH-SDJ": 10721,
     "RMQ-NGO": 9065,
     "KHH-KMJ": 9010,
-    "TPE-HSG": 7737,
+    "TPE-HSG": 8037,
     "TPE-KCZ": 8637,
     "KHH-KIX": 8650,
     "KHH-NRT": 9457,
