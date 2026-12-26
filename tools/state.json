@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "lastRunAt": "2026-12-26 14:39",
+  "lastRunAt": "2026-12-26 14:40",
   "lastChangeNotifyAt": 1797305525370,
   "lastDailyDate": "2026-12-15",
   "best": {
@@ -20,7 +20,7 @@
     "TPE-HND": 8161,
     "KHH-SDJ": 10721,
     "RMQ-NGO": 9065,
-    "KHH-KMJ": 9010,
+    "KHH-KMJ": 8810,
     "TPE-HSG": 7737,
     "TPE-KCZ": 8637,
     "KHH-KIX": 8650,
@@ -34,9 +34,9 @@
     "RMQ-OKA": 7878,
     "TPE-FUK": 8534,
     "KHH-FUK": 9634,
-    "TNN-KMJ": 8210,
+    "TNN-KMJ": 7810,
     "TPE-OIT": 7437,
-    "TNN-OKA": 6878,
+    "TNN-OKA": 7378,
     "KHH-ISG": 6237,
     "TPE-DAD": 7338,
     "KHH-DAD": 5738,
