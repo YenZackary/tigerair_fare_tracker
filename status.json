@@ -1,20 +1,8 @@
 {
   "schema": 1,
   "note": "這裡只記錄有意義的事件（票價變動、發出的通知）加上每小時一筆例行檢查。每一次執行的完整紀錄與 log 在 repo 的 Actions 頁。",
-  "updated": "2026-12-26 22:10",
+  "updated": "2026-12-26 22:14",
   "runs": [
-    {
-      "ts": "2026-12-26 14:59",
-      "by": "actions",
-      "result": "changed",
-      "changed": 4,
-      "deployed": true,
-      "tax": "逐航段實測（2026-10-02）",
-      "notified": [],
-      "notificationErrors": [],
-      "pendingNotifications": 1,
-      "note": "桃園 ⇄ 宮崎 -600、桃園 ⇄ 釜山 +100、桃園 ⇄ 福岡 +100"
-    },
     {
       "ts": "2026-12-26 15:00",
       "by": "actions",
@@ -1450,6 +1438,18 @@
       "notificationErrors": [],
       "pendingNotifications": 1,
       "note": "桃園 ⇄ 仙台 -500、桃園 ⇄ 沖繩 +100、桃園 ⇄ 宮崎 +300；⭐ 桃園 ⇄ 釜山 05/19–05/23 7783 → 8083"
+    },
+    {
+      "ts": "2026-12-26 22:14",
+      "by": "actions",
+      "result": "changed",
+      "changed": 2,
+      "deployed": true,
+      "tax": "逐航段實測（2026-10-02）",
+      "notified": [],
+      "notificationErrors": [],
+      "pendingNotifications": 1,
+      "note": "高雄 ⇄ 首爾金浦 +200、高雄 ⇄ 福岡 +500"
     }
   ]
 }
