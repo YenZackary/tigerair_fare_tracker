@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "lastRunAt": "2027-01-01 16:15",
+  "lastRunAt": "2027-01-01 16:16",
   "lastChangeNotifyAt": 1797305525370,
   "lastDailyDate": "2026-12-15",
   "best": {
@@ -27,7 +27,7 @@
     "KHH-NRT": 9157,
     "TPE-KIJ": 9082,
     "TPE-KMQ": 8682,
-    "RMQ-CJU": 7783,
+    "RMQ-CJU": 7383,
     "TPE-SDJ": 10221,
     "TPE-YGJ": 7637,
     "TPE-CTS": 10554,
