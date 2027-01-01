@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "lastRunAt": "2027-01-01 11:31",
+  "lastRunAt": "2027-01-01 11:32",
   "lastChangeNotifyAt": 1797305525370,
   "lastDailyDate": "2026-12-15",
   "best": {
@@ -47,7 +47,7 @@
     "KHH-CTS": 13854,
     "TPE-AXT": 9537,
     "TPE-FKS": 10037,
-    "TPE-HNA": 16137,
+    "TPE-HNA": 16637,
     "TPE-ICN__PUS-TPE": 5483,
     "KHH-GMP__PUS-TPE": 5283,
     "KHH-GMP__ICN-TPE": 4798,
